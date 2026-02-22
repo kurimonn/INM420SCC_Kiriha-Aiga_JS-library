@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dart Trip — Throw a Dart, Find Your Destination</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <!-- Lightbox2 CSS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.5/css/lightbox.min.css">
+</head>
+<body>
+  <div class="noise"></div>
+
+  <header>
+    <h1 class="logo">DART<span>TRIP</span></h1>
+    <p class="tagline">Throw a dart. Discover America.</p>
+  </header>
+
+  <main>
+    <div id="map-container">
+      <svg id="map"></svg>
+      <!-- State info tooltip on click -->
+      <div id="state-tooltip" class="hidden">
+        <div class="tooltip-name"></div>
+        <div class="tooltip-desc"></div>
+      </div>
+      <div id="dart-marker" class="hidden">
+        <div class="dart-pin"></div>
+        <div class="dart-ring"></div>
+        <div class="dart-ring ring-2"></div>
+        <div class="dart-ring ring-3"></div>
+      </div>
+      <!-- Result card (speech bubble from state) -->
+      <div id="result-card" class="hidden">
+        <div class="result-label">YOUR DESTINATION</div>
+        <h2 id="result-state"></h2>
+        <div class="result-coords">
+          <span id="result-lat"></span>
+          <span class="coord-sep">•</span>
+          <span id="result-lng"></span>
+        </div>
+        <p id="result-place"></p>
+        <button id="reset-btn">THROW AGAIN</button>
+      </div>
+
+      <!-- Side card: Restaurants (left) -->
+      <div id="restaurant-section" class="side-card side-left hidden">
+        <div class="img-label">TOP RESTAURANTS</div>
+        <div id="restaurant-list" class="restaurant-list"></div>
+      </div>
+
+      <!-- Side card: Attraction (right) -->
+      <div id="side-attraction" class="side-card side-right hidden">
+        <div class="img-label">MUST SEE</div>
+        <a id="attraction-link" href="#" data-lightbox="destination" data-title="">
+          <div id="attraction-thumb" class="img-thumb">
+            <span id="attraction-emoji" class="img-emoji-fallback">🏛️</span>
+          </div>
+        </a>
+        <div id="attraction-name" class="img-name"></div>
+      </div>
+    </div>
+
+    <button id="throw-btn">
+      <span class="btn-text">THROW DART</span>
+      <span class="btn-icon">🎯</span>
+    </button>
+
+    <!-- Flying dart projectile -->
+    <div id="dart-projectile" class="hidden">
+      <div class="projectile-body"></div>
+      <div class="projectile-trail"></div>
+    </div>
+  </main>
+
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <script src="https://d3js.org/topojson.v3.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/us-atlas@3/states-10m.json" type="application/json" id="us-data"></script>
+  <!-- jQuery + Lightbox2 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.5/js/lightbox.min.js"></script>
+  <!-- canvas-confetti for celebration effects -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
